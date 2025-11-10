@@ -1,0 +1,11 @@
+com\mycompany\sistemaurgenciashospitalarias\enumeraciones\TipoProcedimiento.class
+com\mycompany\sistemaurgenciashospitalarias\SistemaUrgenciasHospitalarias.class
+com\mycompany\sistemaurgenciashospitalarias\enumeraciones\TipoInsumo.class
+com\mycompany\sistemaurgenciashospitalarias\clases\Seguro.class
+com\mycompany\sistemaurgenciashospitalarias\clases\Paciente.class
+com\mycompany\sistemaurgenciashospitalarias\enumeraciones\TipoEstadoAtencion.class
+com\mycompany\sistemaurgenciashospitalarias\clases\Atencion.class
+com\mycompany\sistemaurgenciashospitalarias\clases\ItemAtencion.class
+com\mycompany\sistemaurgenciashospitalarias\enumeraciones\TipoPago.class
+com\mycompany\sistemaurgenciashospitalarias\enumeraciones\TipoPrioridad.class
+com\mycompany\sistemaurgenciashospitalarias\clases\Factura.class
