@@ -8,7 +8,6 @@ public class Atencion {
       // atributos
     public int codigo;
     public TipoEstadoAtencion estado;
-    //public Paciente paciente;
     public Seguro seguro;
     public TipoPrioridad prioridad; 
     public String observacion; 
@@ -30,7 +29,7 @@ public class Atencion {
         this.total = 0.0;
         this.coberturaAplicada = false;
     }
-
+    // metodos
     public void cambiarEstado(TipoEstadoAtencion nuevoEstado) {
         if (nuevoEstado == TipoEstadoAtencion.ALTA_EMITIDA) {
             if (this.estado == TipoEstadoAtencion.LISTA_PARA_ALTA) {
@@ -77,6 +76,7 @@ public class Atencion {
              this.indicacion = nuevaIndicacion;
          }
     }
+    
     public void aplicarCobertura(Seguro seguro) {
         if (this.coberturaAplicada == true) {
             System.out.println("   La cobertura ya fue aplicada ");
@@ -89,6 +89,7 @@ public class Atencion {
             System.out.println("  Cobertura aplicada el total: " + this.total);
         }
     }
+    
     public boolean agregarItem(ItemAtencion item) {
         if (this.estado == TipoEstadoAtencion.EN_ATENCION && item.tipoProcedimiento != null) {
             System.out.println(" no se puede anadir procedimientos en EnAtencion.");
@@ -129,6 +130,7 @@ public class Atencion {
         }
         return false;
     }
+    //metodo muestra el calculo total
     public void recalcularTotal() {
         double nuevoTotal = 0.0;
         for (int i = 0; i < this.contadorItems; i++) {
@@ -136,7 +138,7 @@ public class Atencion {
         }
         this.total = nuevoTotal;
     }
-
+   // metodo muestra asugnar prioridad
     public void asignarPrioridad(TipoPrioridad p) {
         if (this.estado == TipoEstadoAtencion.EN_TRIAJE) {
             this.prioridad = p;
@@ -145,7 +147,7 @@ public class Atencion {
             this.prioridad = p;
         }
     }
-
+     // metodo  muestra añadir obsservacion
     public void anadirObservacion(String obs) {
         this.observacion = obs;
     }

@@ -7,7 +7,7 @@ import com.mycompany.sistemaurgenciashospitalarias.clases.ItemAtencion;
 import com.mycompany.sistemaurgenciashospitalarias.clases.Paciente;
 import com.mycompany.sistemaurgenciashospitalarias.clases.Seguro;
 import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoEstadoAtencion;
-import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoInsumo;
+//import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoInsumo;
 import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoPago;
 import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoPrioridad;
 import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoProcedimiento;

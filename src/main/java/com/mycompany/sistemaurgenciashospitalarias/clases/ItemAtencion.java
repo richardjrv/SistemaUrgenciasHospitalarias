@@ -6,6 +6,7 @@ import com.mycompany.sistemaurgenciashospitalarias.enumeraciones.TipoProcedimien
 
 
 public class ItemAtencion {
+    // atributos
     public int codigo;
     public String descripcion;
     public double costo;
