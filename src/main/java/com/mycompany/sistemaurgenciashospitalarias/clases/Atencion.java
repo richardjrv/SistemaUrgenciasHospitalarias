@@ -29,6 +29,25 @@ public class Atencion {
         this.total = 0.0;
         this.coberturaAplicada = false;
     }
+    
+    // metodo de imprimir
+    public void imprimirDetalles() {
+        System.out.println("------------------------------------");
+        System.out.println("CODIGO DE ATENCION: " + this.codigo);
+        System.out.println("ESTADO ACTUAL: " + this.estado);
+        if (this.prioridad != null) {
+            System.out.println("PRIORIDAD: " + this.prioridad);
+        }
+        if (this.medicacion != null) {
+            System.out.println("MEDICACION: " + this.medicacion);
+        }
+        System.out.println("TOTAL SIN COBERTURA: " + (this.total / (this.coberturaAplicada ? (1 - this.seguro.porcentajeCobertura) : 1)));
+        System.out.println("TOTAL FINAL: " + this.total);
+        System.out.println("COBERTURA APLICADA: " + (this.coberturaAplicada ? "SI (" + (this.seguro.porcentajeCobertura * 100) + "%)" : "NO"));
+        if (this.motivoCancelacion != null) {
+            System.out.println("MOTIVO CANCELACION: " + this.motivoCancelacion);
+        }
+    }
     // metodos
     public void cambiarEstado(TipoEstadoAtencion nuevoEstado) {
         if (nuevoEstado == TipoEstadoAtencion.ALTA_EMITIDA) {
@@ -43,7 +62,7 @@ public class Atencion {
         }
         else {
             this.estado = nuevoEstado;
-        }
+        } 
     }
     public boolean cancelarAtencion(String motivo) {
         if (motivo == null || motivo.length() == 0) {
@@ -78,16 +97,17 @@ public class Atencion {
     }
     
     public void aplicarCobertura(Seguro seguro) {
-        if (this.coberturaAplicada == true) {
-            System.out.println("   La cobertura ya fue aplicada ");
-            return;
-        }  
-        if (seguro != null) {
-            double descuento = this.total * seguro.porcentajeCobertura;
-            this.total = this.total - descuento;
-            this.coberturaAplicada = true;
-            System.out.println("  Cobertura aplicada el total: " + this.total);
-        }
+       if (this.coberturaAplicada == true) {
+        System.out.println("   La cobertura ya fue aplicada ");
+        return;
+    }  
+    if (seguro != null) {
+        this.seguro = seguro; 
+        double descuento = this.total * seguro.porcentajeCobertura;
+        this.total = this.total - descuento;
+        this.coberturaAplicada = true;
+        System.out.println("  Cobertura aplicada el total: " + this.total);
+    }
     }
     
     public boolean agregarItem(ItemAtencion item) {
@@ -140,12 +160,11 @@ public class Atencion {
     }
    // metodo muestra asugnar prioridad
     public void asignarPrioridad(TipoPrioridad p) {
-        if (this.estado == TipoEstadoAtencion.EN_TRIAJE) {
-            this.prioridad = p;
-        } else {
-            System.out.println(" prioridad solo debe asignarse en EN_TRIAJE.");
-            this.prioridad = p;
-        }
+  if (this.estado == TipoEstadoAtencion.EN_TRIAJE) {
+        this.prioridad = p;
+    } else {
+        System.out.println(" prioridad solo debe asignarse en EN_TRIAJE.");
+    }
     }
      // metodo  muestra añadir obsservacion
     public void anadirObservacion(String obs) {
